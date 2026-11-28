@@ -22,6 +22,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { property: "og:title", content: "Your events dashboard — AutoEvent AI" },
       { property: "og:description", content: "Create events, upload media, and track AI-generated social posts from a single dashboard." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),

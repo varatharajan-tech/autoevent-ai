@@ -35,6 +35,7 @@ export const Route = createFileRoute("/_authenticated/events/$id")({
       { property: "og:title", content: "Event workspace — AutoEvent AI" },
       { property: "og:description", content: "Upload media, run the agents, and export branded posts and reels for your event." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),

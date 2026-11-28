@@ -20,6 +20,7 @@ export const Route = createFileRoute("/auth")({
       { property: "og:description", content: "Access your events and turn raw event media into branded posts and reels in minutes." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://autoenvent-ai.lovable.app/auth" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://autoenvent-ai.lovable.app/auth" }],
   }),
@@ -81,10 +82,21 @@ function AuthPage() {
   }
 
   async function google() {
-    const r = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin + (dest ?? "/dashboard"),
-    });
-    if (r.error) toast.error("Google sign-in failed");
+    try {
+      const callbackUrl = new URL("/auth", window.location.origin);
+      callbackUrl.searchParams.set("next", dest ?? "/dashboard");
+      const r = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: callbackUrl.toString(),
+      });
+      if (r.error) {
+        toast.error("Google sign-in failed");
+        return;
+      }
+      if (r.redirected) return;
+      goNext();
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Google sign-in failed");
+    }
   }
 
 
