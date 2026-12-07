@@ -10,45 +10,36 @@
     <strong>Turn a folder of event photos and clips into curated visuals, social-ready captions, and cinematic vertical reels — in minutes.</strong>
   </p>
 
-  <br />
+  <p>
+    <a href="https://github.com/varatharajan-tech/autoevent-ai">
+      <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub repository" />
+    </a>
+    <a href="https://drive.google.com/file/d/1jjJFy5aZmqX8_yyuCt5IfvbxlXSCf_as/view?usp=sharing">
+      <img src="https://img.shields.io/badge/Watch-Demo%20Video-EA4335?style=for-the-badge&logo=google-drive&logoColor=white" alt="Demo video" />
+    </a>
+    <a href="https://drive.google.com/file/d/1_HEy35mJbSiPLWdQNwp7quPo786dz6F1/view?usp=sharing">
+      <img src="https://img.shields.io/badge/View-Pitch%20Deck-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Pitch deck" />
+    </a>
+  </p>
 
-  <a href="https://autoenvent-ai.lovable.app">
-    <img src="https://img.shields.io/badge/OPEN-LIVE%20APPLICATION-00C7B7?style=for-the-badge&logo=rocket&logoColor=white" alt="Live Application" />
-  </a>
-  &#x20;
-  <a href="https://github.com/varatharajan-tech/autoevent-ai">
-    <img src="https://img.shields.io/badge/VIEW-SOURCE%20CODE-161B22?style=for-the-badge&logo=github&logoColor=white" alt="Source Code" />
-  </a>
-  &#x20;
-  <a href="https://drive.google.com/file/d/1jjJFy5aZmqX8_yyuCt5IfvbxlXSCf_as/view?usp=sharing">
-    <img src="https://img.shields.io/badge/WATCH-PRODUCT%20DEMO-EA4335?style=for-the-badge&logo=google-drive&logoColor=white" alt="Product Demo" />
-  </a>
-  &#x20;
-  <a href="https://drive.google.com/file/d/1_HEy35mJbSiPLWdQNwp7quPo786dz6F1/view?usp=sharing">
-    <img src="https://img.shields.io/badge/EXPLORE-PITCH%20DECK-7C3AED?style=for-the-badge&logo=googledrive&logoColor=white" alt="Pitch Deck" />
-  </a>
+  <p>
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=111827" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/TanStack-Start-FF4154?style=flat-square&logo=tanstack&logoColor=white" alt="TanStack Start" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/AI-Agents-8B5CF6?style=flat-square" alt="AI agents" />
+    <img src="https://img.shields.io/badge/Video-Rendering-EC4899?style=flat-square" alt="Video rendering" />
+  </p>
 
-  <br /><br />
-
-  <img src="https://img.shields.io/badge/REACT-19-61DAFB?style=for-the-badge&logo=react&logoColor=111827" alt="React 19" />
-  <img src="https://img.shields.io/badge/TYPESCRIPT-ENABLED-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/TANSTACK-START-FF4154?style=for-the-badge&logo=tanstack&logoColor=white" alt="TanStack Start" />
-  <img src="https://img.shields.io/badge/TAILWIND-CSS%20V4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
-  <br />
-  <img src="https://img.shields.io/badge/GROQ-LLAMA%203.3%2070B-F55036?style=for-the-badge&logo=groq&logoColor=white" alt="Groq Llama 3.3 70B" />
-  <img src="https://img.shields.io/badge/CLOUDFLARE-WORKERS-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
-  <img src="https://img.shields.io/badge/MCP-OAUTH%202.1-8B5CF6?style=for-the-badge&logo= openai&logoColor=white" alt="MCP OAuth 2.1" />
-
-  <br /><br />
-
-  <a href="https://github.com/varatharajan-tech/autoevent-ai/stargazers">
-    <img src="https://img.shields.io/github/stars/varatharajan-tech/autoevent-ai?style=for-the-badge&logo=github&label=STARS&color=F5C542" alt="GitHub stars" />
-  </a>
-  <a href="https://github.com/varatharajan-tech/autoevent-ai/network/members">
-    <img src="https://img.shields.io/github/forks/varatharajan-tech/autoevent-ai?style=for-the-badge&logo=github&label=FORKS&color=58A6FF" alt="GitHub forks" />
-  </a>
-  <img src="https://img.shields.io/github/last-commit/varatharajan-tech/autoevent-ai?style=for-the-badge&logo=git&label=LAST%20COMMIT&color=8957E5" alt="Last commit" />
-  <img src="https://img.shields.io/github/license/varatharajan-tech/autoevent-ai?style=for-the-badge&logo=opensourceinitiative&label=LICENSE&color=2DA44E" alt="Repository license" />
+  <p>
+    <a href="https://autoenvent-ai.lovable.app"><strong>Live Application</strong></a>
+    ·
+    <a href="https://github.com/varatharajan-tech/autoevent-ai"><strong>Source Code</strong></a>
+    ·
+    <a href="https://drive.google.com/file/d/1jjJFy5aZmqX8_yyuCt5IfvbxlXSCf_as/view?usp=sharing"><strong>Product Demo</strong></a>
+    ·
+    <a href="https://drive.google.com/file/d/1_HEy35mJbSiPLWdQNwp7quPo786dz6F1/view?usp=sharing"><strong>Pitch Deck</strong></a>
+  </p>
 
 </div>
 
@@ -56,16 +47,14 @@
 
 ## ✨ What is AutoEvent AI?
 
-**AutoEvent AI (Event Spark)** is an AI-powered event media platform that transforms large collections of event photos and short video clips into content that is ready for social media.
+**AutoEvent AI (Event Spark)** is an AI-powered event media workflow that helps organisers turn large folders of event photos and short video clips into social-ready content.
 
-Event organisers often capture hundreds of photos — but finding the best moments, writing engaging captions, and editing short videos takes time.
+Instead of manually reviewing hundreds of files, writing separate captions, and editing short-form videos, organisers can use AutoEvent AI to:
 
-**AutoEvent AI brings these tasks into one intelligent workflow.**
-
-- **Curate:** Vision AI evaluates event photos and identifies the strongest shots.
-- **Create:** AI generates captions and hashtags grounded in the selected images.
-- **Tell a story:** Reel Studio arranges media into a cinematic vertical video.
-- **Publish-ready:** Review, copy, preview, and download the generated content.
+- Evaluate and shortlist event photos with Vision AI.
+- Generate captions and hashtags grounded in the selected images.
+- Plan and render cinematic vertical reels.
+- Review, download, and prepare content for social media publishing.
 
 > [!TIP]
 > **The goal:** Help event teams turn raw event memories into engaging social stories while the event is still fresh.
@@ -79,7 +68,6 @@ Event organisers often capture hundreds of photos — but finding the best momen
   <a href="https://drive.google.com/file/d/1jjJFy5aZmqX8_yyuCt5IfvbxlXSCf_as/view?usp=sharing">
     <img src="https://img.shields.io/badge/▶%20WATCH%20THE%20PRODUCT%20DEMO-Open%20Video-EA4335?style=for-the-badge&logo=google-drive&logoColor=white" alt="Watch the product demo" />
   </a>
-
   <br /><br />
 
   <a href="https://drive.google.com/file/d/1_HEy35mJbSiPLWdQNwp7quPo786dz6F1/view?usp=sharing">
