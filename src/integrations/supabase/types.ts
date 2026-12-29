@@ -24,6 +24,7 @@ export type Database = {
           message: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           agent: string
           created_at?: string
@@ -83,6 +84,7 @@ export type Database = {
           user_id: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_reject_reason?: string | null
           ai_scene_label?: string | null
@@ -170,6 +172,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           asset_count?: number
           audience?: string | null
@@ -218,7 +221,7 @@ export type Database = {
           id: string
           image_url: string | null
           key_moment: string | null
-          metrics: Json
+          metrics: NonNullable<Json>
           platform: string
           predicted_engagement: number | null
           scene_description: string | null
@@ -228,6 +231,7 @@ export type Database = {
           used_vision_ai: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string | null
           best_time?: string | null
@@ -241,7 +245,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           key_moment?: string | null
-          metrics?: Json
+          metrics?: NonNullable<Json>
           platform: string
           predicted_engagement?: number | null
           scene_description?: string | null
@@ -264,7 +268,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           key_moment?: string | null
-          metrics?: Json
+          metrics?: NonNullable<Json>
           platform?: string
           predicted_engagement?: number | null
           scene_description?: string | null
@@ -306,6 +310,7 @@ export type Database = {
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_sec?: number
@@ -351,6 +356,7 @@ export type Database = {
           display_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
