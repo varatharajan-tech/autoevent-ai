@@ -42,6 +42,27 @@ export type ReelProgress = (msg: string, pct: number) => void;
 const W = 1080;
 const H = 1920;
 const FPS = 30;
+const MAX_CLOSING_TITLE_LENGTH = 36;
+
+export function formatClosingTitle(value: string): string {
+  const cleaned = value
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^\s{0,3}#{1,6}\s*/gm, "")
+    .replace(/[*_~`]/g, "")
+    .replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u20E3\u{1F3FB}-\u{1F3FF}]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!cleaned) return "Event Highlights";
+  if (cleaned.length <= MAX_CLOSING_TITLE_LENGTH) return cleaned;
+
+  const shortened = cleaned.slice(0, MAX_CLOSING_TITLE_LENGTH - 1);
+  const wordBoundary = shortened.lastIndexOf(" ");
+  const title = wordBoundary >= Math.floor(MAX_CLOSING_TITLE_LENGTH / 2)
+    ? shortened.slice(0, wordBoundary)
+    : shortened;
+  return `${title.trimEnd()}…`;
+}
 
 // ─── style presets (mapped from Mood) ──────────────────────────────────────
 type EditStyle = {
@@ -501,25 +522,7 @@ function renderPlanScene(
     drawCinematicBars(ctx, 1);
     if (t > 0.3) {
       const bt = Math.min((t - 0.3) / 0.4, 1);
-      const slideUp = (1 - easeOutExpo(bt)) * 50;
-      ctx.save();
-      ctx.globalAlpha = bt;
-      ctx.fillStyle = "#FFD60A";
-      ctx.font = 'bold 64px Inter, "Arial Black", Arial, sans-serif';
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.shadowColor = "rgba(0,0,0,0.8)"; ctx.shadowBlur = 20;
-      ctx.fillText(headline.toUpperCase(), W / 2, H / 2 - 40 + slideUp);
-      ctx.restore();
-    }
-    if (t > 0.5) {
-      const et = Math.min((t - 0.5) / 0.35, 1);
-      ctx.save();
-      ctx.globalAlpha = et * 0.85;
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "32px Inter, Arial, sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(seg.eventName, W / 2, H / 2 + 30);
-      ctx.restore();
+      drawAnimatedTitle(ctx, seg.eventName.toUpperCase(), bt, 880, "#FFD60A", 58);
     }
     drawGlow(ctx, W / 2, 1750, 500, "123,47,190", 0.25 * Math.min(t * 2, 1));
     return;
@@ -627,17 +630,17 @@ function renderSegmentFrame(
       drawTopGradient(ctx); drawBottomGradient(ctx);
       drawCinematicBars(ctx, 1);
       drawGlow(ctx, W/2, 1800, 500, "123,47,190", 0.4 * Math.min(t * 3, 1));
-      drawAnimatedTitle(ctx, seg.eventName.toUpperCase(), Math.min(t * 2, 1), 900, "#FFD60A", 58);
+      drawAnimatedTitle(ctx, seg.eventName.toUpperCase(), Math.min(t * 2, 1), 840, "#FFD60A", 58);
       if (t > 0.45) {
         const a = Math.min((t - 0.45) * 4, 1);
         ctx.save(); ctx.globalAlpha = a * 0.65;
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "24px Inter, Arial, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("Cinematic reel", W/2, 980);
+        ctx.fillText("Cinematic reel", W/2, 1060);
         ctx.restore();
       }
-      drawBrandBadge(ctx, headline, 1, accent);
+      drawBrandBadge(ctx, seg.eventName, 1, accent);
       // tail fade-out in last 15% of the closing scene
       if (t > 0.85) {
         const a = (t - 0.85) / 0.15;
@@ -688,7 +691,7 @@ async function generatePlannedReel(
   const platMeta = REEL_PLATFORMS.find(p => p.id === platform)!;
   const accent = brandColor && /^#[0-9a-fA-F]{3,8}$/.test(brandColor) ? brandColor : "#7B2FBE";
   const style = styleForMood(mood);
-  const eventName = input.eventName || headline;
+  const eventName = formatClosingTitle(input.eventName || headline);
 
   // Load the media for each planned scene (fresh signed URLs come from the caller).
   onProgress("Loading media…", 4);
@@ -839,6 +842,7 @@ export async function generateReel(
   const platMeta = REEL_PLATFORMS.find(p => p.id === platform)!;
   const accent = brandColor && /^#[0-9a-fA-F]{3,8}$/.test(brandColor) ? brandColor : "#7B2FBE";
   const style = styleForMood(mood);
+  const closingTitle = formatClosingTitle(input.eventName || headline);
 
   // Load all media
   onProgress("Loading media…", 4);
@@ -931,7 +935,7 @@ export async function generateReel(
     timeline.push({
       kind: "closing", slide: closingSlide,
       frames: snapBeats(style.closingDuration, 4),
-      eventName: headline, brandColor: accent,
+      eventName: closingTitle, brandColor: accent,
     });
   }
 

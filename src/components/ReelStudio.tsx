@@ -4,7 +4,7 @@ import { Loader2, Download, Film, Wand2, Image as ImageIcon, Music2, History, Tr
 
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
-import { generateReel, REEL_PLATFORMS, type ReelPlatform } from "@/lib/reelEngine";
+import { formatClosingTitle, generateReel, REEL_PLATFORMS, type ReelPlatform } from "@/lib/reelEngine";
 import { MOODS, type Mood } from "@/lib/reelMusic";
 import { supabase } from "@/integrations/supabase/client";
 import { getSignedUrls } from "@/lib/storage";
@@ -37,6 +37,14 @@ type ReelRow = {
   platform: string; mood: string; duration_sec: number; mime_type: string;
   file_size: number; slide_count: number; created_at: string;
 };
+
+function reelFilename(eventName: string, platform: string, extension: string) {
+  const eventSlug = formatClosingTitle(eventName)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "event";
+  return `${eventSlug}-${platform}-reel.${extension}`;
+}
 
 type Props = {
   eventId: string;
@@ -265,7 +273,7 @@ export function ReelStudio({ eventId, userId, assets, posts, eventName, brandCol
     if (!reelUrl) return;
     const a = document.createElement("a");
     a.href = reelUrl;
-    a.download = `${eventName.replace(/\s+/g, "-").toLowerCase()}-${platform}-reel.${reelExt}`;
+    a.download = reelFilename(eventName, platform, reelExt);
     a.click();
   }
 
@@ -552,7 +560,7 @@ export function ReelStudio({ eventId, userId, assets, posts, eventName, brandCol
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {history.map(h => {
               const ext = h.mime_type?.includes("mp4") ? "mp4" : "webm";
-              const dlName = `${eventName.replace(/\s+/g, "-").toLowerCase()}-${h.platform}-reel.${ext}`;
+              const dlName = reelFilename(eventName, h.platform, ext);
               return (
                 <div key={h.id} className="rounded-lg border border-border/60 bg-background overflow-hidden">
                   {h.public_url ? (
