@@ -16,6 +16,7 @@ import { renderDesignedPost, formatForPlatform, type DesignFormat } from "@/lib/
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { ReelStudio } from "@/components/ReelStudio";
 import { extractStoragePath, getSignedUrls } from "@/lib/storage";
+import type { Json } from "@/integrations/supabase/types";
 
 
 const PLATFORMS = [
@@ -47,6 +48,22 @@ type Metrics = { likes: number; shares: number; reach: number; comments: number 
 type Post = { id: string; platform: string; format: string; caption: string; hashtags: string[] | null; image_url: string | null; storage_path?: string | null; audience?: string | null; best_time?: string | null; predicted_engagement?: number | null; metrics?: Metrics | null; engagement_score?: number | null; scene_description?: string | null; key_moment?: string | null; used_vision_ai?: boolean | null; source_asset_id?: string | null };
 type Log = { id: string; agent: string; level: string; message: string; created_at: string };
 type PendingUpload = { id: string; name: string; previewUrl: string; status: "queued" | "uploading" | "processing" | "done" | "error"; progress: number; error?: string };
+
+function normalizeMetrics(value: Json): Metrics | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+
+  const count = (key: keyof Metrics) => {
+    const candidate = value[key];
+    return typeof candidate === "number" && Number.isFinite(candidate) ? candidate : 0;
+  };
+
+  return {
+    likes: count("likes"),
+    shares: count("shares"),
+    reach: count("reach"),
+    comments: count("comments"),
+  };
+}
 
 const AUDIENCES = [
   { id: "general", label: "General" },
@@ -138,7 +155,7 @@ function EventDetail() {
     // Mint fresh signed URLs from the permanent storage paths on every load,
     // so nothing ever depends on a stored (expiring) URL.
     const rawAssets = (a ?? []) as Asset[];
-    const rawPosts = (p ?? []) as Post[];
+    const rawPosts = p ?? [];
     const paths = Array.from(new Set([
       ...rawAssets.map(x => x.storage_path).filter(Boolean),
       ...rawPosts.map(x => x.storage_path || extractStoragePath(x.image_url, "event-media")).filter(Boolean),
@@ -148,7 +165,12 @@ function EventDetail() {
     setAssets(rawAssets.map(x => ({ ...x, public_url: signed[x.storage_path] ?? null })));
     setPosts(rawPosts.map(x => {
       const path = x.storage_path || extractStoragePath(x.image_url, "event-media");
-      return { ...x, image_url: signed[path] ?? null };
+      return {
+        ...x,
+        caption: x.caption ?? "",
+        metrics: normalizeMetrics(x.metrics),
+        image_url: signed[path] ?? null,
+      };
     }));
     setLogs((l ?? []) as Log[]);
   }, [id]);
